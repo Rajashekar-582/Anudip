@@ -1,52 +1,40 @@
 import { Injectable } from '@angular/core';
 import { User } from './user';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { tap } from 'rxjs/operators';
+import { environment } from '../environments/environment';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class AuthenticationService {
-
-  users : User[]=[];
-
   constructor(private httpClient: HttpClient) { }
 
-  //Retrieves user token and checks authentication
-  authenticate() {
-    return true
-    // return this.httpClient.post<any>('http://localhost:8080/authenticate', { username, password }).pipe(tap(userData => {
-    //   sessionStorage.setItem('username', username);
-    //   let tokenStr = 'Bearer' + userData.token;
-    //   sessionStorage.setItem('token', tokenStr);
-    //   })
-    // );
+  /** POST /authenticate -> { jwtToken, email, userRole }; token sent by AuthInterceptor. */
+  authenticate(email: string, password: string): Observable<any> {
+    return this.httpClient.post<any>(`${environment.apiUrl}/authenticate`, { email, password }).pipe(
+      tap(res => {
+        sessionStorage.setItem('token', res.jwtToken);
+        sessionStorage.setItem('username', res.email);
+        sessionStorage.setItem('userRole', (res.userRole || 'USER').toLowerCase());
+      })
+    );
   }
 
-  // Checks whether the user is logged in
-  isUserLoggedIn():boolean {
-    let user = sessionStorage.getItem('username')
-    return !(user === null)
-  }
+  isUserLoggedIn(): boolean { return sessionStorage.getItem('token') !== null; }
 
-  // Removes user session(logout)
-  logOut() {
+  logOut(): void {
+    sessionStorage.removeItem('token');
     sessionStorage.removeItem('username');
+    sessionStorage.removeItem('userRole');
   }
 
-  // //log in
-  // longIn(userId: number){
-  //   return this.httpClient.get('http://localhost:8080/login/' + userId);
-  // }
-
-  // Retrives role of user(customer/admin)
-  getRole(username:String) {
-    return this.httpClient.get('http://localhost:8082/getRole?username='+ username);
+  getRole(_username?: string): Observable<any> {
+    return of(sessionStorage.getItem('userRole'));
   }
 
-  // Adds a new User
+  /** POST /sign-up expects { name, email, password } (SignupDTO). */
   signUp(user: User): Observable<any> {
-    return this.httpClient.post<User>('http://localhost:8082/signup', user);
-    }
+    return this.httpClient.post<any>(`${environment.apiUrl}/sign-up`,
+      { name: user.userName, email: user.userEmail, password: user.userPassword });
   }
-  //.pipe(switchMap(() => this.authenticate(user.userName, user.userPassword)))ś
+}

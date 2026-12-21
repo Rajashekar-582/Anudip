@@ -1,33 +1,30 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthenticationService } from '../authentication.service';
 
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css']
 })
-export class NavbarComponent  implements OnInit{
+export class NavbarComponent implements OnInit {
+  buttonFlag = false;   // true when logged in
+  username = '';
+  user = false;
+  admin = false;
 
-  buttonFlag: boolean = false; // Provide a default value
-  username: string =''; // Provide a default value
-  user: boolean = false; // Provide a default value
-  admin: boolean = false; // Provide a default value
+  constructor(private authService: AuthenticationService, private router: Router) {}
 
-    constructor(){}
+  ngOnInit() {
+    const role = (sessionStorage.getItem('userRole') || '').toLowerCase();
+    this.admin = role === 'admin';
+    this.user = role === 'user';
+    this.buttonFlag = this.authService.isUserLoggedIn();
+    this.username = sessionStorage.getItem('username') || '';
+  }
 
-    ngOnInit(){
-        this.user=false;
-        this.admin=false;
-        if(sessionStorage.getItem('userRole')==='user'){
-            this.user=true;
-        }else if(sessionStorage.getItem('userRole')==='admin'){
-            this.admin=true;
-        }
-        // this.buttonFlag=this.authenticationService.isUserLoggedIn();
-        //this.username=sessionStorage.getItem('username');
-        if(this.username!=null)
-            this.username=this.username.toUpperCase();
-    }
-
+  logout() {
+    this.authService.logOut();
+    this.router.navigate(['/login']);
+  }
 }
-
-  

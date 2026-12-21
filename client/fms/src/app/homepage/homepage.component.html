@@ -1,22 +1,30 @@
-<div class="scrolling-text">
-    <marquee behavior="scroll" direction="left">
-   
-    <div >Special Offer: Save 20% on your first booking - Limited Time Only!</div>
-    </marquee>
-</div>
-  <div class="container">
-     <div class="a">
-    
-      </div>
-      <div class="col-md-3" style="padding: 5px;">
-        <img src="assets/special-offer.jpg" height="200px" width="250px"/><div class="intro-card">
-            <h1>Welcome to Flight Management System</h1>
-            <p>Efficiently manage flights and bookings with our user-friendly system. Book, modify, and track flights with ease.</p>
-        </div>
-      </div>
-      
+<main class="page">
+  <section class="hero">
+    <div class="eyebrow">Flight Management System</div>
+    <h1>Fly smarter, manage easier.</h1>
+    <p>Search scheduled flights, book tickets in minutes, and manage airports, flights and bookings from one clean dashboard.</p>
+    <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1">
+      <a class="btn-sky" routerLink="/booking/addnewbooking">Book a ticket</a>
+      <a class="btn-ghost" routerLink="/flight">Browse flights</a>
+    </div>
+  </section>
 
-    </div>
-    
-    <div class="b">
-    </div>
+  <section class="grid">
+    <a class="tile" routerLink="/flight">
+      <div class="icon"><i class="fas fa-plane-departure"></i></div>
+      <h3>Flights</h3><p>View and manage the flight fleet and seat capacity.</p>
+    </a>
+    <a class="tile" routerLink="/airport">
+      <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+      <h3>Airports</h3><p>Airports served, with locations across the network.</p>
+    </a>
+    <a class="tile" routerLink="/booking">
+      <div class="icon"><i class="fas fa-ticket-alt"></i></div>
+      <h3>My bookings</h3><p>Track, update or cancel your bookings anytime.</p>
+    </a>
+    <a class="tile" routerLink="/scheduled/add">
+      <div class="icon"><i class="fas fa-calendar-alt"></i></div>
+      <h3>Schedules</h3><p>Departure and arrival schedules with live seat counts.</p>
+    </a>
+  </section>
+</main>

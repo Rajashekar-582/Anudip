@@ -1,33 +1,24 @@
-<div class="table-responsive">
-  <table class="table table-striped table-bordered table-hover m-2">
-    <thead class="thead-dark">
-      <h2>List of Flights</h2>
-      <button class="btn btn-success attractive-button" routerLink="addnewflight">Add Flights</button>
-
-    <div class="panel-body">
-      <table class="table table-striped">
-        <thead>
-          <tr>
-            <th>Flight Number</th>
-            <th>Carrier Name</th>
-            <th>Flight Model</th>
-            <th>Seat Capacity</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let flight of flight">
-            <td>{{flight.flightNo}}</td>
-            <td>{{flight.carrierName}}</td>
-            <td>{{flight.flightModel}}</td>
-            <td>{{flight.seatCapacity}}</td>
-            <td><button (click)="deleteFlight(flight.flightNo)" class="btn btn-danger">Delete</button>
-              <button (click)="updateFlight(flight.flightNo)" class="btn btn-info"
-                style="margin-left: 10px">Update</button>
-              
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
- 
+<main class="page">
+  <div class="section-head">
+    <div><h2>Flights</h2><p class="sub">Fleet, carriers and seat capacity.</p></div>
+    <a class="btn-sky" routerLink="addnewflight"><i class="fas fa-plus"></i> Add flight</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Flight</th><th>Carrier / Name</th><th>Model</th><th>Seats</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let f of flight">
+          <td><span class="pill">#{{f.id || f.flightNo}}</span></td>
+          <td><strong>{{f.flightName || f.carrierName || '—'}}</strong></td>
+          <td>{{f.flightModel || '—'}}</td>
+          <td>{{f.seatCapacity}}</td>
+          <td>
+            <button class="btn-ghost btn-sm" (click)="updateFlight(f.id || f.flightNo)">Update</button>
+            <button class="btn btn-outline-danger btn-sm" style="border-radius:10px" (click)="deleteFlight(f.id || f.flightNo)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="!flight.length"><td colspan="5" class="empty">No flights yet. Add the first one.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>

@@ -24,7 +24,8 @@ import { HomepageComponent } from './homepage/homepage.component';
 
 const routes: Routes = [
   {path:'users',component:UserListComponent},
-  {path:'signup',component:CreateUserComponent},
+  {path:'signup',component:SignupComponent},
+  {path:'users/add',component:CreateUserComponent},
   {path:'users/:id',component:UpdateUserComponent},
   {path:'airport',component:AirportListComponent},
   {path:'airport/addnewairport',component:CreateAirportComponent},
@@ -43,7 +44,7 @@ const routes: Routes = [
   {path:'userpanel',component:UserpanelComponent},
   {path:'adminpanel',component:AdminpanelComponent},
   {path:'',component:HomepageComponent},
-  {path:'khgdgsh',component:SignupComponent}
+  {path:'register',component:SignupComponent}
 
 ];
 

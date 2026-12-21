@@ -1,32 +1,15 @@
-a {
-    cursor: pointer;
-    color: white;
-    font-weight: 700;
-  }
-  
-  a:hover{
-    text-decoration: none;
-  }
-  
-  .navbar-brand{
-    font-weight: 700;
-    color: white;
-  }
-  .logInBtn{
-    font-weight: 700;
-    margin-right: 15px;
-    border-radius: 0;
-  }
-  #navbarSupportedContent{
-    position: absolute;
-    right: 0;
-  }
-  .btn{
-    border-radius: 0;
-    margin-right: 20px;
-  }
-  .navbar{
-    background-image: url('../../assets/bg.jpg');
-    /*background-image: linear-gradient(15deg, #00000025 0%, #00000025 100%);*/
-  }
-  
+.fms-nav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  justify-content:space-between;padding:14px 26px;color:#fff;
+  background:linear-gradient(100deg,#0a1f44,#10295c 60%,#0c4a6e);box-shadow:0 10px 26px rgba(10,31,68,.35)}
+.brand{color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;gap:10px}
+.brand:hover{color:#fff}
+.brand-sub{font-size:12px;font-weight:600;color:#7dd3fc;text-transform:uppercase;letter-spacing:.12em}
+.brand-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#38bdf8,#2563eb);font-size:17px}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{color:#cbd5e1;font-weight:600;padding:8px 14px;border-radius:10px}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(56,189,248,.18)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.nav-btn{padding:8px 18px}
+.welcome{color:#bae6fd;font-weight:600;font-size:14px}
+@media(max-width:760px){.brand-sub{display:none}.fms-nav{justify-content:center;text-align:center}}
