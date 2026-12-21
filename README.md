@@ -10,6 +10,19 @@ Angular frontend + Spring Boot backend for managing flights, airports, schedules
 
 > **Canonical backend:** use the **FMS** repository backend (JWT auth, CORS for the Angular dev server, Swagger UI, tests, Docker Compose). `server/FMS-2` is the older training copy kept for reference; the frontend is aligned to the FMS backend API. The frontend base URL lives in one place: `client/fms/src/environments/environment.ts` (`apiUrl: 'http://localhost:8081'`).
 
+## Demo
+
+🎬 [Watch the demo video](docs/fms-demo-v2.mp4) (39s walkthrough: home → login → flights → booking → admin)
+
+| Home | Login |
+|---|---|
+| ![Home](docs/screenshots/home.png) | ![Login](docs/screenshots/login.png) |
+
+| Flights | Admin panel |
+|---|---|
+| ![Flights](docs/screenshots/flights.png) | ![Admin panel](docs/screenshots/admin.png) |
+
+
 ## Run full stack
 
 ### 1. Backend (FMS repo)
