@@ -137,3 +137,9 @@ Contributions are welcome! If you want to contribute to this project, please fol
 - [Angular](https://angular.io/)
 - [Spring Boot](https://spring.io/projects/spring-boot)
 - [MySQL](https://www.mysql.com/)
+
+## Related repositories
+
+- **Backend (maintained copy):** [FMS](https://github.com/Rajashekar-582/FMS) — Spring Boot API with JWT auth, Swagger UI, tests and Docker Compose. This repo's `server/FMS-2` is the original backend copy from training; `client/fms` is the Angular frontend.
+- **Port note:** the frontend services point at `http://localhost:8082`, while the FMS backend defaults to port `8081` — align the base URL or set `SERVER_PORT=8082` when running them together.
+- Placeholder: [F.M.S-Project](https://github.com/Rajashekar-582/F.M.S-Project).
